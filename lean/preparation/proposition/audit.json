@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included and dimension one belongs to a separate table. The singleton monoid is included and a monoid is inhabited by its unit.",
+      "clause": "finite_monoid_full_shift",
+      "conclusion": "The conjecture is evaluated on the full configuration space for every admissible dimension and alphabet, including noncommutative finite monoids.",
+      "definitions": "A lattice site is an integer tuple indexed by the finitely many coordinates. A configuration assigns an alphabet element to each site, with no restriction on its support.",
+      "dependencies": "The source configuration space is defined in Section Two on printed page five. The frozen Lean target uses finite types, integer tuples and standard product instances from Mathlib.",
+      "hypotheses": "The alphabet has a finite carrier and a monoid structure. Its discrete uniformity gives the discrete factor topology and the configuration type carries the product uniformity.",
+      "nonvacuity": "A two-element finite monoid at dimension two is an admissible alphabet. Its identity evolution is a continuous, local and shift-equivariant global endomorphism.",
+      "quantifiers": "Dimension and alphabet are both universally quantified. Natural dimensions at least two cover exactly the integers at least two used in the source.",
+      "scope_and_credit": "The dimension and alphabet are taken from the monoid row of Table Two of Castronuovo, Dennunzio, Kari and Margara, with the finite group case covered by their Theorem Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal shift condition includes zero shifts and shifts in negative coordinate directions. Spatial periodicity is not required.",
+      "clause": "continuity_and_translations",
+      "conclusion": "The quantified map satisfies the continuity and all-shifts conditions of a cellular automaton before its full-shift entropy is tested.",
+      "definitions": "The translated configuration at a given site reads the original configuration at that site plus the shift vector. The Lean equality is the coordinate form of commuting with this translation.",
+      "dependencies": "Section Two defines the prodiscrete topology, translation and cellular automata on printed page five. The Lean antecedents use ordinary continuity and explicit evaluation.",
+      "hypotheses": "The global map is continuous for the product of discrete alphabet topologies and commutes with every translation. Both requirements appear as antecedents.",
+      "nonvacuity": "The identity evolution is continuous for the product topology and commutes with translations by all vectors.",
+      "quantifiers": "Translation equivariance ranges over every lattice vector, every initial configuration and every lattice site.",
+      "scope_and_credit": "The cellular automaton convention comes from Section Two of the source. It applies in the monoid row without assuming that the global map is invertible or onto.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin need not belong to the neighborhood. An empty neighborhood gives a constant rule, and unitality then forces that constant to be the alphabet unit.",
+      "clause": "finite_local_presentation",
+      "conclusion": "The definition compares a genuine cellular automaton with the source, since the explicit finite rule witnesses locality without adding a new restriction to the source class.",
+      "definitions": "The subtype of sites in the finite neighborhood indexes the input to a single alphabet-valued rule. The sample at each offset is taken at the output site plus that offset.",
+      "dependencies": "The Curtis–Hedlund–Lyndon equivalence is stated in Section Two, printed page five. The Lean file directly expresses the finite local equation without importing a separate cellular automaton library.",
+      "hypotheses": "The rule and neighborhood are shared across the entire lattice. The additional continuity and translation antecedents are equivalent to finite locality for these finite-alphabet full shifts.",
+      "nonvacuity": "The identity evolution uses the singleton neighborhood consisting of the origin and the rule that reads its only input.",
+      "quantifiers": "One finite neighborhood and one rule are existentially chosen for each global map. Their local presentation then holds for every configuration and site.",
+      "scope_and_credit": "The source lists distinct offsets as a finite neighborhood. The Lean finite set encodes the same data without selecting an order on offsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant-unit evolution is admissible and need not be onto. Non-unital semigroup endomorphisms are outside the monoid row.",
+      "clause": "unital_global_endomorphism",
+      "conclusion": "The entropy exclusion addresses monoid cellular automata, including those defined on monoids with noninvertible elements.",
+      "definitions": "The product monoid on configurations multiplies coordinates pointwise. Its identity is the configuration with the alphabet unit at every site.",
+      "dependencies": "Remark Three on printed page thirty explicitly requires preservation of the identity configuration. Lean supplies both homomorphism laws through the bundled monoid homomorphism type.",
+      "hypotheses": "The bundled monoid homomorphism preserves multiplication and the identity configuration, exactly as required by the frozen statement and source remark.",
+      "nonvacuity": "Both the identity evolution and the constant-unit evolution preserve the monoid product and the identity configuration and admit finite local rules.",
+      "quantifiers": "The universal binder covers every bundled self-map preserving the configuration monoid structure, subject to the cellular automaton antecedents.",
+      "scope_and_credit": "The source distinguishes the finite-monoid class from general cellular automata represented by left-zero semigroups. Theorem Six proves only the finite-group special case of this entropy exclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace length is positive, with a one-frame trace at length one. Proposition Three counts through its terminal time inclusive, which corresponds to one additional frame. The change of normalization has limiting ratio one.",
+      "clause": "full_shift_entropy",
+      "conclusion": "The normalized logarithmic upper limit at each scale, followed by the supremum over cofinal box scales, is the source topological entropy computed by the Lean cover entropy on the full space.",
+      "definitions": "At each centered-box scale the dynamical entourage classes are exactly equal realized traces. One representative per class gives both the minimum spanning count and the maximum separated count at the source metric scale.",
+      "dependencies": "Section Three on printed pages seven through nine identifies spanning and separated entropy and proves the centered-box formula in Proposition Three. The target uses the Mathlib cover entropy on the entire configuration type.",
+      "hypotheses": "The finite alphabet yields a compact metrizable full shift with the product uniformity. Centered-box agreement is cofinal among entourages because each finite set of lattice sites lies in a centered box.",
+      "nonvacuity": "The full shift contains the constant-unit configuration and every finite box has finitely many possible trace values at each positive length. The realized trace count is therefore positive and finite at each such window.",
+      "quantifiers": "All configurations supply traces. Each trace records every site in the centered box and every iterate from time zero to one less than the positive trace length.",
+      "scope_and_credit": "The trace formula in the frozen manuscript is an equivalent expression of the source definition. It concerns the global map on the entire full shift, including configurations of infinite support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and positive infinity are excluded from the forbidden interval by the strict inequalities. Either value is compatible with the conjecture.",
+      "clause": "exclude_strictly_positive_finite_values",
+      "conclusion": "The conjecture says the class of automata with strictly positive finite entropy is empty. A disproof must exhibit a map in this class.",
+      "definitions": "The extended real entropy uses top for positive infinity. The strict chained inequality in the manuscript expands to the conjunction of the two strict comparisons in Lean.",
+      "dependencies": "The strict inequalities and extended real top in Mathlib express the forbidden entropy range. Table Two supplies the conjectural polarity and Proposition Three identifies the entropy.",
+      "hypotheses": "The entropy tested is that of a continuous, translation-commuting finite-monoid endomorphism with a finite local presentation on the full shift.",
+      "nonvacuity": "The identity evolution meets the hypotheses and has zero entropy. The existing Boolean OR example also has zero entropy, which is outside the class conjectured empty.",
+      "quantifiers": "For each admissible dimension, alphabet and map, the target negates the conjunction of strict positivity and strict boundedness by positive infinity.",
+      "scope_and_credit": "The four paper authors conjecture this exact emptiness in the finite-monoid row. Their finite-group theorem and the fixed counterexample to the stronger dynamical dichotomy have different scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "33970c0b1242e132329497696c46fae690c878823c7e36a20046dd9eb369c81e",
+  "repository": "lean4human/L4H-20261211-080352-C84C-NoFinitePositiveEntropyForFiniteMonoidCellularAutomata",
+  "reviewer_operation": "site-review-zZ20NS0p59kC7jUEeK29VTamJCoOc67w3uky1Jf6EsI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Table Two explicitly conjectures emptiness for the strict positive finite entropy column in the higher-dimensional monoid row. The frozen manuscript spells out the full shift, unitality and pointwise multiplication, continuity, every translation, finite locality and full-shift entropy. All six clauses anchor those requirements and the conjectural polarity to the frozen Lean proposition. The paper defines the configuration space and local presentation in Section Two, requires fixing the unit configuration in Remark Three, and identifies centered trace growth with topological entropy in Proposition Three. The finite-group theorem is a special case. The related Boolean OR counterexample has zero entropy and refutes the stronger dynamical dichotomy, leaving this original table cell unsettled by that proof.",
+  "source_digest": "05d6d7aa4d4f6fd9602f19be42555d91e82e38dff7d53b20a41adee29750b1b8",
+  "target_id": "proposition"
+}

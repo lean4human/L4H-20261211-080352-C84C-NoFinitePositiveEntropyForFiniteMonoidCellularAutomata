@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $D \\ge 2$, every finite monoid $A$, and every cellular automaton $F$ on the full shift $A^{\\mathbb{Z}^{D}}$",
+      "id": "finite_monoid_full_shift",
+      "lean_fragment": "  ∀ (D : ℕ), 2 ≤ D → ∀ (A : Type) [Fintype A] [Monoid A],\n    letI : UniformSpace A := ⊥\n    let L := Fin D → ℤ\n    let X := L → A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The global map $F$ is continuous and commutes with every translation $\\sigma^u$, where $(\\sigma^u x)(z)=x(z+u)$.",
+      "id": "continuity_and_translations",
+      "lean_fragment": "      Continuous (F : X → X) →\n      (∀ (u : L) (x : X) (z : L), F (fun v : L => x (v + u)) z = F x (z + u)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently it has a finite neighborhood $W\\subseteq\\mathbb{Z}^D$ and a local rule $f:A^W\\to A$ with $F(x)(z)=f((x(z+w))_{w\\in W})$.",
+      "id": "finite_local_presentation",
+      "lean_fragment": "      (∃ (W : Finset L) (rule : (W → A) → A),\n        ∀ (x : X) (z : L), F x z = rule (fun w : W => x (z + w.val))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The global map is a unital monoid endomorphism. No commutativity, invertibility, or surjectivity is assumed.",
+      "id": "unital_global_endomorphism",
+      "lean_fragment": "    let X := L → A\n    ∀ F : X →* X,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r\\ge 0$ and $n\\ge 1$ integral, put $B_r=\\{-r,\\ldots,r\\}^{D}$. Let $N_F(r,n)$ count the distinct traces $(F^j(x)|_{B_r})_{0\\le j<n}$ as $x$ ranges over the full shift. The topological entropy in the conjecture is\n$$\nH(F)=\\lim_{r\\to\\infty}\\limsup_{n\\to\\infty}\\frac{\\log N_F(r,n)}{n}.\n$$",
+      "id": "full_shift_entropy",
+      "lean_fragment": "      let h : EReal := Dynamics.coverEntropy (F : X → X) (Set.univ : Set X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the conjecture asserts\n$$\n\\neg\\bigl(0 < H(F) < +\\infty\\bigr).\n$$\nHere $H(F)$ is the topological entropy of $F$ on the entire full shift.",
+      "id": "exclude_strictly_positive_finite_values",
+      "lean_fragment": "      let h : EReal := Dynamics.coverEntropy (F : X → X) (Set.univ : Set X)\n      ¬ ((0 : EReal) < h ∧ h < (⊤ : EReal))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-73adb47e7bce61cf5612eb95ccffe4177b9d0d8e",
+  "reading": {
+    "en": {
+      "contribution": "The registration isolates the entropy conjecture in Table Two on the full lattice shift. It specifies the finite-monoid endomorphism hypothesis and records the entropy using the growth of realized centered-box orbit traces.",
+      "credit": "Niccolò Castronuovo, Alberto Dennunzio, Jarkko Kari, and Luciano Margara proposed the conjecture in Table Two on printed page thirty-one of version one of their preprint and proved the finite-group case in Theorem Six.",
+      "motivation": "Finite groups permit only zero or infinite topological entropy in higher dimensions. The conjecture asks whether preserving a finite monoid structure alone still excludes strictly positive finite entropy.",
+      "statement": "For every integer $D \\ge 2$, every finite monoid $A$, and every cellular automaton $F$ on the full shift $A^{\\mathbb{Z}^{D}}$ that preserves pointwise multiplication and the identity configuration, the conjecture asserts\n$$\n\\neg\\bigl(0 < H(F) < +\\infty\\bigr).\n$$\nHere $H(F)$ is the topological entropy of $F$ on the entire full shift.",
+      "title": "No finite positive entropy for higher-dimensional finite-monoid cellular automata"
+    },
+    "zh": {
+      "contribution": "本登记单独陈述表二的熵猜想，明确全移位空间与保单位元的幺半群自同态条件，并用中心盒上实际出现的时间轨迹的增长率描述拓扑熵。",
+      "credit": "尼科洛·卡斯特罗诺沃、阿尔贝托·德农齐奥、亚尔科·卡里和卢恰诺·马尔加拉在预印本第一版印刷页码第三十一页的表二提出这个猜想，并在定理六证明了有限群情形。",
+      "motivation": "高维有限群元胞自动机的拓扑熵只能为零或无穷大。这个猜想问，若只要求映射保持有限幺半群结构，能否仍然排除严格为正且有限的拓扑熵。",
+      "statement": "对每个整数 $D\\ge 2$、每个有限幺半群 $A$，以及全移位空间 $A^{\\mathbb{Z}^{D}}$ 上每个保持逐点乘法和单位元配置的元胞自动机 $F$，猜想断言\n$$\n\\neg\\bigl(0 < H(F) < +\\infty\\bigr).\n$$\n这里 $H(F)$ 是 $F$ 在整个全移位空间上的拓扑熵。",
+      "title": "高维有限幺半群元胞自动机不存在有限正拓扑熵的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080352-C84C-NoFinitePositiveEntropyForFiniteMonoidCellularAutomata",
+  "review_scope": {
+    "boundary_cases": "Dimension one is excluded. The singleton alphabet and constant-unit dynamics are allowed. Both zero and positive infinity lie outside the forbidden open interval.",
+    "correspondence": {
+      "conclusion": "Under those assumptions the strict conjunction of positive entropy and entropy below positive infinity is false. No additional dynamical classification is part of this target.",
+      "correspondence": "Agreement on the centered box throughout the observed orbit segment is the dynamical entourage used by the cover entropy, giving one spanning representative per realized trace. Cofinality and the source separated-set computation identify the two entropies.",
+      "definitions": "Section Two gives the full product shift, pointwise operation, translations and finite-neighborhood presentation. Remark Three requires the identity configuration to be fixed. Section Three and Proposition Three give the entropy correspondence.",
+      "hypotheses": "Lean quantifies over every dimension at least two, every finite monoid alphabet and every unital cellular endomorphism on the full configuration space. Finite locality restates the continuity and translation characterization.",
+      "reviewer": "site-review-zZ20NS0p59kC7jUEeK29VTamJCoOc67w3uky1Jf6EsI",
+      "scope": "The original conjecture is the specific higher-dimensional finite-monoid entropy cell. The paper proves its finite group restriction in Theorem Six and separately poses the full dynamical dichotomy in Section Nine.",
+      "source_statement": "The higher-dimensional monoid row of Table Two on printed page thirty-one of version one explicitly conjectures the strictly positive finite entropy class to be empty."
+    },
+    "dependencies": "The Lean file directly imports Mathlib for finite sets, monoid homomorphisms, topology, product uniformity, extended reals and cover entropy. The comparison with the source uses its finite local rule characterization and its centered-box entropy result.",
+    "domains": "Every natural dimension at least two, every finite monoid, and the entire product of discrete alphabets indexed by the integer lattice are included. The maps preserve the product and the global unit.",
+    "nonvacuity": "For every included dimension and finite monoid the identity evolution is an admissible cellular endomorphism, and the constant-unit configuration exists.",
+    "preparer": "site-publication-73adb47e7bce61cf5612eb95ccffe4177b9d0d8e",
+    "reviewer": "site-review-zZ20NS0p59kC7jUEeK29VTamJCoOc67w3uky1Jf6EsI",
+    "source_sha256": "05d6d7aa4d4f6fd9602f19be42555d91e82e38dff7d53b20a41adee29750b1b8",
+    "target_digest": "fa12168e454c19207153cfb7e8b1a5e4825036f4a5996a0b765b5100775213f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Niccolò Castronuovo",
+      "Alberto Dennunzio",
+      "Jarkko Kari",
+      "Luciano Margara"
+    ],
+    "locator": "Table Two, monoid row, strictly positive finite entropy column, printed page thirty-one.",
+    "path": "README.md",
+    "prior_credit": "The conjecture is due to Niccolò Castronuovo, Alberto Dennunzio, Jarkko Kari, and Luciano Margara. In the same paper, the authors prove the finite group case as part of Theorem Six.",
+    "revision": "73adb47e7bce61cf5612eb95ccffe4177b9d0d8e",
+    "sha256": "05d6d7aa4d4f6fd9602f19be42555d91e82e38dff7d53b20a41adee29750b1b8"
+  },
+  "source_digest": "05d6d7aa4d4f6fd9602f19be42555d91e82e38dff7d53b20a41adee29750b1b8",
+  "sources": {
+    "README.md": {
+      "sha256": "05d6d7aa4d4f6fd9602f19be42555d91e82e38dff7d53b20a41adee29750b1b8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (D : ℕ), 2 ≤ D → ∀ (A : Type) [Fintype A] [Monoid A],\n    letI : UniformSpace A := ⊥\n    let L := Fin D → ℤ\n    let X := L → A\n    ∀ F : X →* X,\n      (∃ (W : Finset L) (rule : (W → A) → A),\n        ∀ (x : X) (z : L), F x z = rule (fun w : W => x (z + w.val))) →\n      Continuous (F : X → X) →\n      (∀ (u : L) (x : X) (z : L), F (fun v : L => x (v + u)) z = F x (z + u)) →\n      let h : EReal := Dynamics.coverEntropy (F : X → X) (Set.univ : Set X)\n      ¬ ((0 : EReal) < h ∧ h < (⊤ : EReal))\n",
+    "state": "preparing",
+    "target_digest": "fa12168e454c19207153cfb7e8b1a5e4825036f4a5996a0b765b5100775213f0"
+  },
+  "target_id": "proposition"
+}
